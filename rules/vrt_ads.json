@@ -1,0 +1,75 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "doubleclick.net",
+        "2mdn.net",
+        "googlesyndication.com",
+        "googleadservices.com"
+      ],
+      "initiatorDomains": [
+        "vrt.be",
+        "imasdk.googleapis.com"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "gvt1.com"
+      ],
+      "initiatorDomains": [
+        "vrt.be",
+        "imasdk.googleapis.com"
+      ],
+      "resourceTypes": [
+        "media",
+        "xmlhttprequest",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 10,
+    "action": {
+      "type": "allowAllRequests"
+    },
+    "condition": {
+      "requestDomains": [
+        "play.tv",
+        "goplay.be"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 2,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": "^https?://([a-z0-9-]+\\.)*doubleclick\\.net/gampad/(live/)?ads",
+      "requestDomains": [
+        "doubleclick.net"
+      ],
+      "initiatorDomains": [
+        "vrt.be",
+        "imasdk.googleapis.com"
+      ]
+    }
+  }
+]

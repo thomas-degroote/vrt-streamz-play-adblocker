@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "VRT MAX, Streamz & Play.tv Adblocker",
+  "version": "1.15.0",
+  "description": "Blokkeert of slaat de reclames over op VRT MAX, Play en Streamz.",
+  "homepage_url": "https://github.com/thomas-degroote",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "scripting",
+    "alarms"
+  ],
+  "host_permissions": [
+    "*://*.play.tv/*",
+    "*://*.goplay.be/*",
+    "*://*.streamz.be/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "scripts": [
+      "src/background.js"
+    ]
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Adblocker statistieken",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.play.tv/*",
+        "*://*.goplay.be/*",
+        "*://*.streamz.be/*"
+      ],
+      "js": [
+        "src/content/stats-bridge.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "vrt_ads",
+        "enabled": true,
+        "path": "rules/vrt_ads.json"
+      },
+      {
+        "id": "vrt_live_dai",
+        "enabled": true,
+        "path": "rules/vrt_live_dai.json"
+      }
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "vrtmax-adblock@local",
+      "strict_min_version": "113.0"
+    }
+  }
+}

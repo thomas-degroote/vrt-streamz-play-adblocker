@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Adblocker statistieken</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Adblocker</h1>
+    <span class="version" id="version"></span>
+  </header>
+
+  <section class="hero">
+    <div class="label">Tijd bespaard</div>
+    <div class="total" id="total">0 s</div>
+    <div class="sub" id="sub">Nog geen reclames overgeslagen</div>
+  </section>
+
+  <section class="sites">
+    <label class="site" data-site="vrt">
+      <span class="name">VRT MAX</span>
+      <span class="ads"></span>
+      <span class="time" title="Geschat: 20 s per tegengehouden reclameblok"></span>
+      <input type="checkbox" class="switch" role="switch" aria-label="Adblocker op VRT MAX">
+    </label>
+    <label class="site" data-site="play">
+      <span class="name">Play</span>
+      <span class="ads"></span>
+      <span class="time"></span>
+      <input type="checkbox" class="switch" role="switch" aria-label="Adblocker op Play">
+    </label>
+    <label class="site" data-site="streamz">
+      <span class="name">Streamz</span>
+      <span class="ads"></span>
+      <span class="time"></span>
+      <input type="checkbox" class="switch" role="switch" aria-label="Adblocker op Streamz">
+    </label>
+  </section>
+
+  <footer>
+    <span>Gemaakt door Thomas De Groote · <a href="https://github.com/thomas-degroote" target="_blank" rel="noopener">GitHub</a></span>
+    <button id="reset" type="button" title="Statistieken op nul zetten">Reset</button>
+  </footer>
+
+  <div class="refresh" id="refresh" hidden>
+    <span class="refresh-text">⚠️ Wijzigingen worden pas doorgevoerd na het herladen van de pagina.</span>
+    <button id="reload" type="button" title="Tabblad herladen" aria-label="Tabblad herladen">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 11a8 8 0 1 0-2.34 5.66"/>
+        <path d="M20 4v7h-7"/>
+      </svg>
+    </button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
